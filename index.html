@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Lane - Tempat Kenangan & Harapan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .landing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* HEADER STYLES */
+        .landing-header {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.8rem;
+            color: #ff6b8b;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .logo h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #ff6b8b, #ff8e53);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #666;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 10px;
+            border-bottom: 2px dashed #ff6b8b;
+        }
+        
+        /* MAIN CONTENT */
+        .landing-main {
+            flex: 1;
+            padding: 20px 0;
+        }
+        
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 60px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: slideUp 1s ease;
+        }
+        
+        .hero-text h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-text > p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            font-weight: 500;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .feature i {
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 35px;
+            background: linear-gradient(90deg, #ff6b8b, #ff8e53);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 107, 139, 0.4);
+        }
+        
+        .cta-button i {
+            font-size: 1.2rem;
+        }
+        
+        /* HERO VISUAL */
+        .hero-visual {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .element {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .element.photo {
+            top: 20%;
+            left: 10%;
+            background: linear-gradient(135deg, #36d1dc, #5b86e5);
+            color: white;
+            animation-delay: 0s;
+        }
+        
+        .element.heart {
+            top: 10%;
+            right: 15%;
+            background: linear-gradient(135deg, #ff6b8b, #ff8e53);
+            color: white;
+            animation-delay: 1s;
+        }
+        
+        .element.star {
+            bottom: 30%;
+            left: 15%;
+            background: linear-gradient(135deg, #ffb347, #ffcc33);
+            color: white;
+            animation-delay: 2s;
+        }
+        
+        .element.message {
+            bottom: 20%;
+            right: 10%;
+            background: linear-gradient(135deg, #a3bded, #6991c7);
+            color: white;
+            animation-delay: 3s;
+        }
+        
+        .preview-dashboard {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eaff 100%);
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .preview-dashboard::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            height: 40px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+        }
+        
+        .preview-dashboard::after {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: 20px;
+            right: 20px;
+            height: 180px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* INFO SECTION */
+        .info-section {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: slideUp 1s ease 0.3s both;
+        }
+        
+        .info-section h3 {
+            text-align: center;
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .info-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b8b, #ff8e53);
+            border-radius: 2px;
+        }
+        
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eaff 100%);
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-card i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .info-card h4 {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .info-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        /* FOOTER */
+        .landing-footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease 0.6s both;
+        }
+        
+        .landing-footer p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #ffb347, #ffcc33);
+            color: #333;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+        
+        .hint i {
+            font-size: 1.3rem;
+        }
+        
+        .hint strong {
+            background: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            margin: 0 5px;
+        }
+        
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-visual {
+                order: -1;
+                height: 300px;
+            }
+            
+            .logo h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .element {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .cta-button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero-section,
+            .info-section {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 1.6rem;
+            }
+            
+            .preview-dashboard {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <header class="landing-header">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <h1>Memory Lane</h1>
+            </div>
+            <p class="tagline">"Tempat Kenangan Indah dan Harapan Masa Depan"</p>
+        </header>
+        
+        <main class="landing-main">
+            <div class="hero-section">
+                <div class="hero-text">
+                    <h2>Selamat Datang di Dunia Kenanganmu</h2>
+                    <p>Simpan momen berharga, rencanakan impian, dan tuliskan harapan untuk masa depan di satu tempat khusus. Memory Lane adalah ruang pribadimu untuk segala hal yang berarti.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-camera"></i>
+                            <span>Simpan Kenangan</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-star"></i>
+                            <span>Rencanakan Impian</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-envelope"></i>
+                            <span>Kirim Pesan</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-capsules"></i>
+                            <span>Kapsul Waktu</span>
+                        </div>
+                    </div>
+                    
+                    <a href="login.html" class="cta-button">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Masuk ke Akunmu
+                    </a>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="floating-elements">
+                        <div class="element photo"><i class="fas fa-camera"></i></div>
+                        <div class="element heart"><i class="fas fa-heart"></i></div>
+                        <div class="element star"><i class="fas fa-star"></i></div>
+                        <div class="element message"><i class="fas fa-envelope"></i></div>
+                    </div>
+                    <div class="preview-dashboard"></div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Kenapa Memory Lane?</h3>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <i class="fas fa-lock"></i>
+                        <h4>Privasi Terjaga</h4>
+                        <p>Hanya kamu yang bisa mengakses kenangan berhargamu. Data tersimpan aman dan terenkripsi.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-palette"></i>
+                        <h4>Tampilan Menawan</h4>
+                        <p>Desain cantik dan kekinian yang menyenangkan mata, membuat setiap kunjungan istimewa.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Akses Mudah</h4>
+                        <p>Buka dari mana saja, kapan saja. Responsif di semua perangkat.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="landing-footer">
+            <p>Dibuat dengan ❤️ untuk menyimpan kenangan spesial</p>
+            <div class="hint">
+                <i class="fas fa-lightbulb"></i>
+                <span>Gunakan username: <strong>hisufa</strong> dan password: <strong>171225</strong> untuk mencoba</span>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Landing Page JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Memory Lane Landing Page Loaded');
+            
+            // Check if user is already logged in
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            if (isLoggedIn) {
+                window.location.href = 'dashboard.html';
+            }
+            
+            // Add hover effects to features
+            const features = document.querySelectorAll('.feature');
+            features.forEach(feature => {
+                feature.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.05)';
+                });
+                
+                feature.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Add click animation to CTA button
+            const ctaButton = document.querySelector('.cta-button');
+            ctaButton.addEventListener('click', function(e) {
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.7);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: ${y}px;
+                    left: ${x}px;
+                    pointer-events: none;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+            
+            // Add CSS for ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe info cards
+            document.querySelectorAll('.info-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+            
+            // Floating elements animation variations
+            const floatingElements = document.querySelectorAll('.element');
+            floatingElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 1.5}s`;
+                element.style.animationDuration = `${5 + index * 2}s`;
+            });
+        });
+    </script>
+</body>
+</html>

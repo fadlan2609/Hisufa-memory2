@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Lane - Pesan & Harapan</title>
+    <link rel="stylesheet" href="css/messages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="messages-container">
+        <!-- Sidebar yang diperbaiki -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-heart" aria-hidden="true"></i>
+                    <span>Memory Lane</span>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">
+                        <div class="avatar-img">
+                            <i class="fas fa-user-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="user-info">
+                            <h3>Hisufa</h3>
+                            <p>Pembuat Pesan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <div class="menu-section">
+                    <div class="menu-header">Menu Utama</div>
+                    <a href="dashboard.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-home" aria-hidden="true"></i>
+                        </div>
+                        <span class="menu-text">Dashboard</span>
+                    </a>
+                    <a href="memories.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-images" aria-hidden="true"></i>
+                        </div>
+                        <span class="menu-text">Kenangan</span>
+                        <span class="menu-badge" id="memoryBadge">0</span>
+                    </a>
+                    <a href="dreams.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                        </div>
+                        <span class="menu-text">Impian & Wacana</span>
+                        <span class="menu-badge" id="dreamBadge">0</span>
+                    </a>
+                    <a href="messages.html" class="menu-item active">
+                        <div class="menu-icon">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                        </div>
+                        <span class="menu-text">Pesan & Harapan</span>
+                        <span class="menu-badge" id="messageBadge">0</span>
+                    </a>
+                    <a href="time-capsule.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-capsules" aria-hidden="true"></i>
+                        </div>
+                        <span class="menu-text">Kapsul Waktu</span>
+                        <span class="menu-badge" id="capsuleBadge">0</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <div class="menu-header">Lainnya</div>
+                    <a href="#" class="menu-item" onclick="showComingSoon()">
+                        <div class="menu-icon">
+                            <i class="fas fa-cog" aria-hidden="true"></i>
+                        </div>
+                        <span class="menu-text">Pengaturan</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showComingSoon()">
+                        <div class="menu-icon">
+                            <i class="fas fa-question-circle" aria-hidden="true"></i>
+                        </div>
+                        <span class="menu-text">Bantuan</span>
+                    </a>
+                    <a href="index.html" class="menu-item logout">
+                        <div class="menu-icon">
+                            <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                        </div>
+                        <span class="menu-text">Keluar</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="date-widget">
+                    <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                    <div class="date-info">
+                        <div class="day" id="currentDay">Senin</div>
+                        <div class="date" id="currentDate">1 Januari 2024</div>
+                    </div>
+                </div>
+                <div class="motivation">
+                    <i class="fas fa-quote-left" aria-hidden="true"></i>
+                    <p>"Pesan adalah hadiah untuk masa depan"</p>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Mobile Header -->
+            <div class="mobile-header">
+                <button class="menu-toggle" id="menuToggle" title="Toggle menu" aria-label="Toggle menu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <h1>Pesan & Harapan</h1>
+                <button class="add-message-btn mobile" title="Tulis pesan" aria-label="Tulis pesan baru">
+                    <i class="fas fa-plus" aria-hidden="true"></i>
+                </button>
+            </div>
+            
+            <header class="main-header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1><i class="fas fa-envelope" aria-hidden="true"></i> Pesan & Harapan</h1>
+                        <p class="subtitle">Tulis pesan untuk diri sendiri atau orang terkasih</p>
+                    </div>
+                    <button class="add-message-btn desktop" title="Tulis pesan baru" aria-label="Tulis pesan baru">
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                        <span>Tulis Pesan</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Stats -->
+            <div class="message-stats">
+                <div class="stat">
+                    <div class="stat-icon total">
+                        <i class="fas fa-envelope-open" aria-hidden="true"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Pesan</h3>
+                        <p class="count" id="totalCount">0</p>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-icon sent">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Pesan Dikirim</h3>
+                        <p class="count" id="sentCount">0</p>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-icon received">
+                        <i class="fas fa-inbox" aria-hidden="true"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Pesan Diterima</h3>
+                        <p class="count" id="receivedCount">0</p>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-icon important">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Penting</h3>
+                        <p class="count" id="importantCount">0</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filter & Search -->
+            <div class="controls">
+                <div class="search-box">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="text" id="searchMessage" placeholder="Cari pesan..." aria-label="Cari pesan">
+                    <button class="search-clear" id="searchClear" title="Hapus pencarian" aria-label="Hapus pencarian">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="filter-section">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all" title="Tampilkan semua pesan" aria-label="Tampilkan semua pesan">
+                            <i class="fas fa-layer-group" aria-hidden="true"></i>
+                            <span>Semua</span>
+                        </button>
+                        <button class="filter-btn" data-filter="sent" title="Tampilkan pesan dikirim" aria-label="Tampilkan pesan dikirim">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            <span>Dikirim</span>
+                        </button>
+                        <button class="filter-btn" data-filter="received" title="Tampilkan pesan diterima" aria-label="Tampilkan pesan diterima">
+                            <i class="fas fa-inbox" aria-hidden="true"></i>
+                            <span>Diterima</span>
+                        </button>
+                        <button class="filter-btn" data-filter="important" title="Tampilkan pesan penting" aria-label="Tampilkan pesan penting">
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            <span>Penting</span>
+                        </button>
+                        <button class="filter-btn" data-filter="recent" title="Tampilkan pesan terbaru" aria-label="Tampilkan pesan terbaru">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <span>Terbaru</span>
+                        </button>
+                    </div>
+                    <div class="sort-options">
+                        <label for="sortMessages" class="visually-hidden">Urutkan pesan</label>
+                        <select id="sortMessages" class="sort-select" aria-label="Urutkan pesan berdasarkan">
+                            <option value="date-desc">Tanggal: Terbaru</option>
+                            <option value="date-asc">Tanggal: Terlama</option>
+                            <option value="priority-desc">Prioritas: Tinggi</option>
+                            <option value="priority-asc">Prioritas: Rendah</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Messages Container -->
+            <div class="messages-wrapper">
+                <div class="messages-header">
+                    <h2><i class="fas fa-list" aria-hidden="true"></i> Timeline Pesan</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="timeline" title="Tampilan timeline" aria-label="Ubah ke tampilan timeline" aria-pressed="true">
+                            <i class="fas fa-stream" aria-hidden="true"></i>
+                            Timeline
+                        </button>
+                        <button class="view-btn" data-view="grid" title="Tampilan grid" aria-label="Ubah ke tampilan grid" aria-pressed="false">
+                            <i class="fas fa-th-large" aria-hidden="true"></i>
+                            Grid
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="messages-timeline" id="messagesTimeline">
+                    <!-- Messages akan dimuat di sini -->
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                        </div>
+                        <h3>Belum ada pesan</h3>
+                        <p>Mulailah dengan menulis pesan pertama Anda</p>
+                        <button class="add-message-btn" title="Tulis pesan pertama" aria-label="Tulis pesan pertama">
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                            Tulis Pesan Pertama
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Message Modal -->
+            <div class="message-modal" id="messageModal">
+                <div class="modal-overlay"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modalTitle">Tulis Pesan Baru</h2>
+                        <button class="close-modal" title="Tutup modal" aria-label="Tutup modal">
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="messageForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="messageFrom">
+                                    <i class="fas fa-user" aria-hidden="true"></i> Dari
+                                </label>
+                                <input type="text" id="messageFrom" placeholder="Nama pengirim" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="messageTo">
+                                    <i class="fas fa-user-friends" aria-hidden="true"></i> Kepada
+                                </label>
+                                <input type="text" id="messageTo" placeholder="Nama penerima" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="messageDate">
+                                    <i class="fas fa-calendar" aria-hidden="true"></i> Tanggal
+                                </label>
+                                <input type="date" id="messageDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-tag" aria-hidden="true"></i> Kategori
+                                </label>
+                                <div class="category-selector" role="radiogroup" aria-label="Pilih kategori pesan">
+                                    <div class="category-option active" data-category="love" role="radio" aria-checked="true" tabindex="0">
+                                        <i class="fas fa-heart" aria-hidden="true"></i>
+                                        <span>Cinta</span>
+                                    </div>
+                                    <div class="category-option" data-category="future" role="radio" aria-checked="false" tabindex="0">
+                                        <i class="fas fa-clock" aria-hidden="true"></i>
+                                        <span>Masa Depan</span>
+                                    </div>
+                                    <div class="category-option" data-category="motivation" role="radio" aria-checked="false" tabindex="0">
+                                        <i class="fas fa-fire" aria-hidden="true"></i>
+                                        <span>Motivasi</span>
+                                    </div>
+                                    <div class="category-option" data-category="memory" role="radio" aria-checked="false" tabindex="0">
+                                        <i class="fas fa-camera" aria-hidden="true"></i>
+                                        <span>Kenangan</span>
+                                    </div>
+                                    <div class="category-option" data-category="general" role="radio" aria-checked="false" tabindex="0">
+                                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                                        <span>Umum</span>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="messageCategory" value="love">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-star" aria-hidden="true"></i> Pentingnya
+                            </label>
+                            <div class="priority-stars" role="radiogroup" aria-label="Pilih rating pentingnya pesan">
+                                <div class="star" data-rating="1" role="radio" aria-checked="false" tabindex="0" aria-label="Rating 1 dari 5">
+                                    <i class="far fa-star" aria-hidden="true"></i>
+                                </div>
+                                <div class="star" data-rating="2" role="radio" aria-checked="false" tabindex="0" aria-label="Rating 2 dari 5">
+                                    <i class="far fa-star" aria-hidden="true"></i>
+                                </div>
+                                <div class="star active" data-rating="3" role="radio" aria-checked="true" tabindex="0" aria-label="Rating 3 dari 5">
+                                    <i class="fas fa-star" aria-hidden="true"></i>
+                                </div>
+                                <div class="star" data-rating="4" role="radio" aria-checked="false" tabindex="0" aria-label="Rating 4 dari 5">
+                                    <i class="far fa-star" aria-hidden="true"></i>
+                                </div>
+                                <div class="star" data-rating="5" role="radio" aria-checked="false" tabindex="0" aria-label="Rating 5 dari 5">
+                                    <i class="far fa-star" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <input type="hidden" id="messagePriority" value="3">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="messageTitle">
+                                <i class="fas fa-heading" aria-hidden="true"></i> Judul Pesan
+                            </label>
+                            <input type="text" id="messageTitle" placeholder="Judul pesan Anda..." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="messageText">
+                                <i class="fas fa-comment-alt" aria-hidden="true"></i> Isi Pesan
+                            </label>
+                            <textarea id="messageText" 
+                                      rows="5" 
+                                      placeholder="Tulis pesan Anda di sini..." 
+                                      required></textarea>
+                            <div class="char-count">
+                                <span id="charCount">0</span> / 1000 karakter
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-palette" aria-hidden="true"></i> Tema Pesan
+                            </label>
+                            <div class="theme-selector" role="radiogroup" aria-label="Pilih tema pesan">
+                                <div class="theme-option active" data-theme="default" role="radio" aria-checked="true" tabindex="0">
+                                    <div class="theme-preview default"></div>
+                                    <span>Default</span>
+                                </div>
+                                <div class="theme-option" data-theme="romantic" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="theme-preview romantic"></div>
+                                    <span>Romantis</span>
+                                </div>
+                                <div class="theme-option" data-theme="inspiring" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="theme-preview inspiring"></div>
+                                    <span>Inspiratif</span>
+                                </div>
+                                <div class="theme-option" data-theme="nostalgic" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="theme-preview nostalgic"></div>
+                                    <span>Nostalgia</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="messageTheme" value="default">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="cancel-btn" title="Batal" aria-label="Batal menulis pesan">
+                                <i class="fas fa-times" aria-hidden="true"></i>
+                                Batal
+                            </button>
+                            <button type="submit" class="save-btn" title="Simpan pesan" aria-label="Simpan pesan">
+                                <i class="fas fa-save" aria-hidden="true"></i>
+                                Simpan Pesan
+                            </button>
+                        </div>
+                        
+                        <input type="hidden" id="messageId">
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Delete Confirmation Modal -->
+            <div class="confirm-modal" id="deleteModal">
+                <div class="modal-overlay"></div>
+                <div class="confirm-content">
+                    <div class="confirm-icon">
+                        <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                    </div>
+                    <h3>Hapus Pesan</h3>
+                    <p>Apakah Anda yakin ingin menghapus pesan ini? Tindakan ini tidak dapat dibatalkan.</p>
+                    <div class="confirm-actions">
+                        <button class="cancel-btn" id="cancelDelete" title="Batal hapus" aria-label="Batal menghapus pesan">
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                            Batal
+                        </button>
+                        <button class="delete-btn" id="confirmDelete" title="Konfirmasi hapus" aria-label="Konfirmasi hapus pesan">
+                            <i class="fas fa-trash" aria-hidden="true"></i>
+                            Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View Message Modal -->
+            <div class="view-message-modal" id="viewMessageModal">
+                <div class="modal-overlay"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="viewModalTitle">Detail Pesan</h2>
+                        <button class="close-modal" title="Tutup modal" aria-label="Tutup modal">
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="message-view" id="messageView">
+                        <!-- Message content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Floating Action Button untuk Mobile -->
+        <button class="fab" id="fabButton" title="Tulis pesan baru" aria-label="Tulis pesan baru">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+        </button>
+    </div>
+    
+    <script src="js/messages.js"></script>
+</body>
+</html>

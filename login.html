@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Lane - Login</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Background Animation -->
+        <div class="floating-shapes" aria-hidden="true">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+        
+        <div class="login-container">
+            <!-- Left Side - Illustration -->
+            <div class="login-left">
+                <div class="welcome-text">
+                    <h1>Selamat Datang di <span class="highlight">Memory Lane</span></h1>
+                    <p>Tempat spesial untuk menyimpan kenangan indah dan harapan masa depan 🌈</p>
+                </div>
+                
+                <div class="illustration" aria-hidden="true">
+                    <div class="illustration-item">
+                        <div class="illustration-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <p>Simpan Kenangan</p>
+                    </div>
+                    <div class="illustration-item">
+                        <div class="illustration-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Rencanakan Impian</p>
+                    </div>
+                    <div class="illustration-item">
+                        <div class="illustration-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <p>Tulis Pesan</p>
+                    </div>
+                    <div class="illustration-item">
+                        <div class="illustration-icon">
+                            <i class="fas fa-capsules"></i>
+                        </div>
+                        <p>Kapsul Waktu</p>
+                    </div>
+                </div>
+                
+                <div class="floating-icons" aria-hidden="true">
+                    <div class="icon-item photo">📸</div>
+                    <div class="icon-item heart">💖</div>
+                    <div class="icon-item star">⭐</div>
+                    <div class="icon-item message">💌</div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Login Form -->
+            <div class="login-right">
+                <div class="login-card">
+                    <div class="login-header">
+                        <div class="logo">
+                            <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                            <h2>Memory Lane</h2>
+                        </div>
+                        <p class="login-subtitle">Masuk ke dunia kenanganmu</p>
+                    </div>
+                    
+                    <form id="loginForm" class="login-form">
+                        <div class="input-group">
+                            <label for="username">
+                                <i class="fas fa-user" aria-hidden="true"></i>
+                                Username
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="text" id="username" placeholder="Masukkan username..." autocomplete="off" aria-required="true">
+                                <div class="input-focus"></div>
+                            </div>
+                            <div class="input-hint">Gunakan: <span class="hint-text">hisufa</span></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="password">
+                                <i class="fas fa-lock" aria-hidden="true"></i>
+                                Password
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="password" id="password" placeholder="Masukkan password..." aria-required="true">
+                                <div class="input-focus"></div>
+                                <button type="button" class="show-password" id="showPassword" 
+                                        title="Tampilkan/sembunyikan password"
+                                        aria-label="Tampilkan atau sembunyikan password"
+                                        aria-pressed="false">
+                                    <i class="fas fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="input-hint">Gunakan: <span class="hint-text">171225</span></div>
+                        </div>
+                        
+                        <div class="remember-forgot">
+                            <label class="remember-me">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Ingat saya
+                            </label>
+                            <a href="#" class="forgot-password">Lupa password?</a>
+                        </div>
+                        
+                        <button type="submit" class="login-button" id="loginButton">
+                            <span class="button-text">Masuk ke Kenangan</span>
+                            <i class="fas fa-arrow-right button-icon" aria-hidden="true"></i>
+                            <div class="button-loader" aria-hidden="true">
+                                <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                            </div>
+                        </button>
+                        
+                        <div class="login-footer">
+                            <p class="welcome-message">"Selamat datang kembali! Siap berpetualang di dunia kenangan?"</p>
+                            <div class="bouncing-arrow" aria-hidden="true">
+                                <i class="fas fa-arrow-down" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div class="login-tips">
+                        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                        <p><strong>Tips:</strong> Password adalah tanggal spesial yang berarti <span class="secret">17 Desember 2025</span> ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fun Elements -->
+        <div class="fun-elements" aria-hidden="true">
+            <div class="bubble bubble-1">✨</div>
+            <div class="bubble bubble-2">🎈</div>
+            <div class="bubble bubble-3">🎯</div>
+            <div class="bubble bubble-4">🎁</div>
+        </div>
+    </div>
+
+     <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+    
+    <!-- Data Manager -->
+    <script src="js/data.js"></script>
+    
+    <script src="js/login.js"></script>
+</body>
+</html>

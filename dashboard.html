@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Lane - Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h2>Hisufa</h2>
+                    <p>Pengumpul Kenangan</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="memories.html">
+                    <i class="fas fa-images"></i>
+                    <span>Kenangan</span>
+                </a>
+                <a href="dreams.html">
+                    <i class="fas fa-star"></i>
+                    <span>Impian & Wacana</span>
+                </a>
+                <a href="messages.html">
+                    <i class="fas fa-envelope"></i>
+                    <span>Pesan & Harapan</span>
+                </a>
+                <a href="time-capsule.html">
+                    <i class="fas fa-time-capsule"></i>
+                    <span>Kapsul Waktu</span>
+                </a>
+                <a href="index.html" class="logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Keluar</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="date-display">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Dashboard Kenangan</h1>
+                <div class="header-actions">
+                    <button class="add-btn">
+                        <i class="fas fa-plus"></i>
+                        Tambah Baru
+                    </button>
+                    <div class="notification">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Stats Cards -->
+            <section class="stats-section">
+                <div class="stat-card memory">
+                    <div class="stat-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Kenangan</h3>
+                        <p class="count" id="memoryCount">0</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card dream">
+                    <div class="stat-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Impian</h3>
+                        <p class="count" id="dreamCount">0</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card message">
+                    <div class="stat-icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Pesan</h3>
+                        <p class="count" id="messageCount">0</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card capsule">
+                    <div class="stat-icon">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Kapsul Waktu</h3>
+                        <p class="count" id="capsuleCount">0</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Recent Content -->
+            <section class="content-section">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-history"></i> Kenangan Terbaru</h3>
+                        <a href="memories.html">Lihat Semua →</a>
+                    </div>
+                    <div class="card-body" id="recentMemories">
+                        <!-- Akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-tasks"></i> Impian Mendatang</h3>
+                        <a href="dreams.html">Lihat Semua →</a>
+                    </div>
+                    <div class="card-body" id="upcomingDreams">
+                        <!-- Akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quote of the Day -->
+            <section class="quote-section">
+                <div class="quote-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p id="dailyQuote">"Kenangan adalah satu-satunya surga yang tidak dapat direnggut dari kita."</p>
+                    <i class="fas fa-quote-right"></i>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
